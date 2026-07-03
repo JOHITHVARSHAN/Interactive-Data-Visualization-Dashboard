@@ -32,6 +32,9 @@ app = dash.Dash(
     ],
 )
 
+# ── Expose Flask server for Gunicorn (required for Heroku/Render) ─────────────
+server = app.server
+
 # ── Shell layout (header + tabs) ──────────────────────────────────────────────
 app.layout = html.Div([
 
@@ -82,8 +85,11 @@ def render_tab(active_tab):
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
+    import os
+    port = int(os.environ.get("PORT", 8050))
+    debug = os.environ.get("DASH_DEBUG", "true").lower() == "true"
     print("\n" + "="*60)
     print("  Interactive Data Visualization Dashboard")
-    print("  Open ->  http://127.0.0.1:8050")
+    print(f"  Open ->  http://127.0.0.1:{port}")
     print("="*60 + "\n")
-    app.run(debug=True, host="127.0.0.1", port=8050)
+    app.run(debug=debug, host="0.0.0.0", port=port)
