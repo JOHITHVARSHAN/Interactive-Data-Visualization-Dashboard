@@ -8,7 +8,11 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 
-DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+DATA_DIR = os.path.join(
+    os.environ.get("PROJECT_ROOT", os.path.dirname(__file__)),
+    "data"
+)
+
 
 
 @lru_cache(maxsize=1)
