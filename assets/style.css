@@ -1,0 +1,329 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   assets/style.css  —  Dark-mode glassmorphism theme
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap');
+
+/* ── Reset & root variables ─────────────────────────────────────────────── */
+:root {
+  --bg-dark:    #0a0f1e;
+  --bg-panel:   #0e1628;
+  --bg-card:    rgba(255,255,255,0.04);
+  --bg-card-h:  rgba(255,255,255,0.08);
+  --cyan:       #00d4ff;
+  --violet:     #7c3aed;
+  --emerald:    #10b981;
+  --amber:      #f59e0b;
+  --pink:       #ec4899;
+  --text-main:  #f0f4ff;
+  --text-muted: #8899bb;
+  --border:     rgba(136,153,187,0.15);
+  --glow-cyan:  rgba(0,212,255,0.15);
+  --glow-vio:   rgba(124,58,237,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Animated gradient header ───────────────────────────────────────────── */
+.dash-header {
+  background: linear-gradient(135deg, #0a0f1e 0%, #0e1628 40%, #12073a 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 32px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-header::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -10%;
+  width: 50%;
+  height: 200%;
+  background: radial-gradient(ellipse, var(--glow-cyan) 0%, transparent 70%);
+  animation: pulse-cyan 6s ease-in-out infinite alternate;
+}
+
+.dash-header::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 40%;
+  height: 200%;
+  background: radial-gradient(ellipse, var(--glow-vio) 0%, transparent 70%);
+  animation: pulse-violet 7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes pulse-cyan   { from { opacity:.6 } to { opacity:1 } }
+@keyframes pulse-violet { from { opacity:.5 } to { opacity:1 } }
+
+.header-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.5px;
+}
+
+.header-sub {
+  color: var(--text-muted);
+  font-size: 13px;
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+}
+
+.header-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-left: 10px;
+  vertical-align: middle;
+  letter-spacing: .5px;
+}
+
+/* ── Tabs ───────────────────────────────────────────────────────────────── */
+.custom-tabs .tab-bar {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  gap: 4px;
+}
+
+/* DBC Tabs override */
+.nav-tabs { border-bottom: 1px solid var(--border) !important; padding: 0 24px; }
+.nav-link {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 12px 20px !important;
+  border: none !important;
+  border-bottom: 3px solid transparent !important;
+  border-radius: 0 !important;
+  transition: color .2s, border-color .2s !important;
+  background: transparent !important;
+}
+.nav-link:hover { color: var(--text-main) !important; }
+.nav-link.active {
+  color: var(--cyan) !important;
+  border-bottom-color: var(--cyan) !important;
+  background: transparent !important;
+}
+
+/* ── Page wrapper ───────────────────────────────────────────────────────── */
+.page-content { padding: 24px 28px; }
+
+/* ── Glass card ─────────────────────────────────────────────────────────── */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 20px 22px;
+  transition: background .25s, box-shadow .25s, transform .25s;
+  height: 100%;
+}
+.glass-card:hover {
+  background: var(--bg-card-h);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  transform: translateY(-2px);
+}
+
+/* ── KPI card ───────────────────────────────────────────────────────────── */
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+}
+.kpi-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--glow-cyan) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.kpi-card:hover::before { opacity: 1; }
+.kpi-icon { font-size: 26px; margin-bottom: 8px; display: block; }
+.kpi-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+.kpi-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+
+/* ── Section heading ────────────────────────────────────────────────────── */
+.section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  flex-shrink: 0;
+}
+
+/* ── Pattern/Decision insight cards ─────────────────────────────────────── */
+.insight-card {
+  background: linear-gradient(135deg, rgba(0,212,255,0.06) 0%, rgba(124,58,237,0.06) 100%);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  transition: border-color .2s, background .2s;
+}
+.insight-card:hover {
+  border-color: var(--cyan);
+  background: linear-gradient(135deg, rgba(0,212,255,0.1) 0%, rgba(124,58,237,0.1) 100%);
+}
+.insight-card .ic-num {
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cyan);
+  float: left;
+  line-height: 1;
+  margin-right: 12px;
+}
+.insight-card .ic-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+.insight-card .ic-body { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+
+.decision-card {
+  background: linear-gradient(135deg, rgba(16,185,129,0.07) 0%, rgba(16,185,129,0.02) 100%);
+  border: 1px solid rgba(16,185,129,0.25);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  transition: border-color .2s;
+}
+.decision-card:hover { border-color: var(--emerald); }
+.decision-card .dc-icon { font-size: 20px; margin-right: 10px; }
+.decision-card .dc-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--emerald);
+  margin-bottom: 4px;
+}
+.decision-card .dc-body { font-size: 12.5px; color: var(--text-muted); }
+
+/* ── Filter row ─────────────────────────────────────────────────────────── */
+.filter-row {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.filter-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin-bottom: 4px;
+}
+
+/* ── Dropdowns ──────────────────────────────────────────────────────────── */
+.Select-control {
+  background-color: rgba(255,255,255,0.06) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  color: var(--text-main) !important;
+  transition: border-color .2s !important;
+}
+.Select-control:hover { border-color: var(--cyan) !important; }
+.Select-menu-outer { background: #1a2035 !important; border: 1px solid var(--border) !important; }
+.VirtualizedSelectOption { color: var(--text-main) !important; }
+.VirtualizedSelectFocusedOption { background: rgba(0,212,255,0.1) !important; }
+.Select-value-label { color: var(--text-main) !important; }
+.Select-placeholder { color: var(--text-muted) !important; }
+
+/* DCC Dropdown */
+.dash-dropdown .Select-control { background: rgba(255,255,255,0.06) !important; }
+
+/* ── Divider ─────────────────────────────────────────────────────────────── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+/* ── Responsive spacing ─────────────────────────────────────────────────── */
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.gap-16 { gap: 16px; }
+
+/* ── Chart wrapper ──────────────────────────────────────────────────────── */
+.chart-wrap { border-radius: 16px; overflow: hidden; }
+
+/* ── Resume bullet box ──────────────────────────────────────────────────── */
+.resume-bullet {
+  background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(0,212,255,0.08));
+  border: 1px solid rgba(124,58,237,0.35);
+  border-radius: 12px;
+  padding: 18px 22px;
+  font-size: 13px;
+  color: var(--text-main);
+  line-height: 1.7;
+  font-style: italic;
+}
+.resume-bullet strong { color: var(--cyan); font-style: normal; }
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: #2a3450; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
